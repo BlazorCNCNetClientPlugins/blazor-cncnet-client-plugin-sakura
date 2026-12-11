@@ -12,6 +12,10 @@
     'use strict';
     if (window.sakuraUi) return;
 
+    // 自身脚本地址：用于按同目录注入夜间样式（宿主 plugin.ini 的 Style 只声明一个文件）。
+    // 必须在同步执行阶段读取，异步回调里 document.currentScript 已为 null。
+    var SELF_SRC = (document.currentScript && document.currentScript.src) || '';
+
     var REDUCED = !!(window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -266,6 +270,63 @@
         }
     }
 
+    /* ── 主题切换（日间 / 夜间） ─────────────────────────────── */
+    var THEME_KEY = 'sakura.theme';
+    var NIGHT_CSS = 'sakura-night.css';
+    var toggleBtn = null;
+
+    function selfBase() {
+        if (SELF_SRC) return SELF_SRC.replace(/[^/]*$/, '');
+        var s = document.querySelector('script[data-plugin="1"][src*="sakura"]');
+        return s && s.src ? s.src.replace(/[^/]*$/, '') : '';
+    }
+
+    function readTheme() {
+        try { return localStorage.getItem(THEME_KEY) === 'night' ? 'night' : 'day'; }
+        catch (e) { return 'day'; }
+    }
+
+    function applyTheme(mode) {
+        mode = mode === 'night' ? 'night' : 'day';
+        document.documentElement.setAttribute('data-sakura-theme', mode);
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) { /* 忽略持久化失败 */ }
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', mode === 'night' ? 'true' : 'false');
+        return mode;
+    }
+
+    function injectNightCss() {
+        var base = selfBase();
+        if (!base || document.querySelector('link[data-sakura-night]')) return;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = base + NIGHT_CSS;
+        link.setAttribute('data-sakura-night', '1');
+        document.head.appendChild(link);
+    }
+
+    function createToggle() {
+        if (toggleBtn || !document.body) return;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sk-toggle';
+        btn.title = '樱花主题：切换日间 / 夜间';
+        btn.setAttribute('aria-label', '切换樱花主题日间/夜间');
+        btn.setAttribute('aria-pressed', readTheme() === 'night' ? 'true' : 'false');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="currentColor">' +
+            '<ellipse cx="12" cy="6.2" rx="3" ry="4.6"/>' +
+            '<ellipse cx="12" cy="6.2" rx="3" ry="4.6" transform="rotate(72 12 12)"/>' +
+            '<ellipse cx="12" cy="6.2" rx="3" ry="4.6" transform="rotate(144 12 12)"/>' +
+            '<ellipse cx="12" cy="6.2" rx="3" ry="4.6" transform="rotate(216 12 12)"/>' +
+            '<ellipse cx="12" cy="6.2" rx="3" ry="4.6" transform="rotate(288 12 12)"/>' +
+            '</g></svg>';
+        btn.addEventListener('click', function () {
+            applyTheme(readTheme() === 'night' ? 'day' : 'night');
+        });
+        document.body.appendChild(btn);
+        toggleBtn = btn;
+    }
+
     /* ── 挂载 ─────────────────────────────────────────────────── */
     function startLoop() {
         var last = performance.now();
@@ -294,6 +355,8 @@
 
     function mount() {
         if (!document.body) return;
+
+        createToggle();
 
         petalCanvas = makePetalCanvas();
         if (!petalCanvas) return;
@@ -337,11 +400,18 @@
         }, true);
     }
 
+    // 主题先于花瓣层生效：尽量在首帧之前写好 data-sakura-theme 并注入夜间样式
+    applyTheme(readTheme());
+    injectNightCss();
+
     window.sakuraUi = {
         ping: function () { return true; },
         burst: burst,
         stop: function () { stopped = true; },
-        isReducedMotion: function () { return REDUCED; }
+        isReducedMotion: function () { return REDUCED; },
+        getTheme: function () { return readTheme(); },
+        setTheme: function (mode) { return applyTheme(mode); },
+        toggleTheme: function () { return applyTheme(readTheme() === 'night' ? 'day' : 'night'); }
     };
 
     if (document.body) mount();
