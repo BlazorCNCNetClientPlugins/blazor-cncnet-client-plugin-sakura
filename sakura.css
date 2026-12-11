@@ -388,3 +388,37 @@ input.set-text:focus, input.set-num:focus, select.set-select:focus, .map-search:
 .cr-panel, .pm-panel, .gload-center, .env-check, .stats-total {
   color: var(--text) !important;
 }
+
+/* ── 12. 地图列表 ─────────────────────────────────────────────── */
+/* 宿主给 .map-list 写死了 rgba(0,0,0,.25) 底色，浅色主题下会整块发灰 */
+.map-list {
+  background: #fffafc !important;
+  border: 1px solid rgba(232, 119, 158, .32) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+}
+.map-list-item {
+  color: var(--text) !important;
+  border-radius: 8px !important;
+}
+.map-list-item:hover { background: rgba(247, 154, 184, .14) !important; }
+.map-list-item.sel {
+  background: linear-gradient(90deg, rgba(247, 154, 184, .34), rgba(247, 154, 184, .1)) !important;
+  color: #7a2f4b !important;
+  box-shadow: inset 3px 0 0 #e8779e !important;
+}
+.map-list-item .ml-star { color: #e8779e !important; }
+.map-list-item .ml-meta,
+.map-list-empty { color: var(--text-3) !important; }
+
+/* ── 13. 浅底白字兜底（宿主按深色底写的 #fff，浅底上会看不清） ── */
+.mb-title, .lt-title, .st-title { color: #b05378 !important; }
+.cm-chip {
+  color: #b05378 !important;
+  border-color: rgba(232, 119, 158, .45) !important;
+  background: rgba(247, 154, 184, .14) !important;
+}
+.ctx-item:hover, .pm-tab:hover, .chat-link:hover,
+.ai-add:hover, .tunnel-item:hover, .invite-item:hover {
+  color: #7a2f4b !important;
+}
