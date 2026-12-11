@@ -4,6 +4,10 @@
 
 A sakura-styled theme for **Blazor CNCNet Client**: soft pink palette, rounded corners, frosted panels, a continuous falling-petal background, and petals scattering wherever you click.
 
+| 日间版 / Day | 夜间版 / Night |
+| --- | --- |
+| ![日间版 / Day](docs/screenshot-day.png) | ![夜间版 / Night](docs/screenshot-night.png) |
+
 ---
 
 ## 特性 / Features
@@ -101,6 +105,7 @@ Restart the client after changes (assets are injected on the layout's first rend
 ```
 blazor-cncnet-client-plugin-sakura/
 ├─ README.md
+├─ docs/                # 示例截图 / screenshots
 ├─ plugin.ini           # 插件自描述 + 两套主题声明 / manifest with theme declarations
 ├─ sakura.css           # 日间版样式（夜间基础）/ day styles, base for night
 ├─ sakura-night.css     # 夜间版覆盖 / night overrides
