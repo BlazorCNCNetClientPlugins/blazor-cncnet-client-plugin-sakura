@@ -351,7 +351,39 @@ input.set-text:focus, input.set-num:focus, select.set-select:focus, .map-search:
   color: #e8779e !important;
 }
 
-/* ── 9. 文本兜底：避免继承到深色主题的浅色字 ─────────────────── */
+/* ── 9. 主菜单视口与标识 ─────────────────────────────────────── */
+/* 宿主标识栏里 NET 是内联白字（style="color:#fff"），浅底上不可见，需覆盖 */
+.logobar { color: #d4577f !important; }
+.logobar span[style] { color: #e8779e !important; }
+.logobar .ver { color: var(--text-3) !important; }
+
+/* 视口：去掉斜切角，改成圆角相框（视频内容本身不做处理） */
+.viewport {
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  clip-path: none !important;
+  background: #fffafc !important;
+  box-shadow: 0 14px 36px rgba(214, 120, 150, .2) !important;
+}
+.viewport .mm-video { background: #fffafc !important; }
+
+/* ── 10. 其他插件浮层（如主菜单小贴士）：跟随樱花配色 ─────────── */
+/* 小贴士插件读 --tp-bg；未安装该插件时以下规则不生效 */
+:root {
+  --tp-bg: linear-gradient(100deg, rgba(255, 255, 255, .94), rgba(255, 240, 246, .92)) !important;
+}
+.tp-tips {
+  background: var(--tp-bg) !important;
+  border: 1px solid rgba(232, 119, 158, .45) !important;
+  border-left: 3px solid #e8779e !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  box-shadow: 0 10px 28px rgba(214, 120, 150, .22) !important;
+  color: var(--text) !important;
+}
+.tp-tips-ic { color: #e8779e !important; }
+
+/* ── 11. 文本兜底：避免继承到深色主题的浅色字 ─────────────────── */
 .panel, .lb-panel, .gl-panel, .set-panel, .msgbox, .game-detail,
 .cr-panel, .pm-panel, .gload-center, .env-check, .stats-total {
   color: var(--text) !important;
