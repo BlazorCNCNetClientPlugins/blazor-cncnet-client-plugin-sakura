@@ -10,8 +10,8 @@ A sakura-styled theme for **Blazor CNCNet Client**: soft pink palette, rounded c
 
 - **整体风格**：设计变量、面板、按钮、输入框、标签页、滚动条、弹窗一起换成樱花观感（圆角、柔和投影、磨砂），不是只换颜色。
   **Full restyle**: tokens, panels, buttons, inputs, tabs, scrollbars and dialogs are all restyled (rounded corners, soft shadows, frosted glass) — not just colors.
-- **两套主题**：日间版（粉白）与夜间版（深色背景 + 粉色樱花毛玻璃）同在一个插件里，右上角樱花按钮一键切换，选择会被记住。
-  **Two themes**: a day variant (pink/white) and a night variant (dark background + translucent pink glass) ship in one plugin; switch with the sakura button in the top-right corner, and the choice is remembered.
+- **两套主题**：日间版（粉白）与夜间版（深色背景 + 粉色樱花毛玻璃）同在一个插件里，右上角樱花按钮一键切换。
+  **Two themes**: a day variant (pink/white) and a night variant (dark background + translucent pink glass) ship in one plugin; switch with the sakura button in the top-right corner.
 - **动态背景**：花瓣持续飘落（带摆动、旋转、透明度差异），自动适配窗口尺寸。
   **Animated background**: petals drift, sway and rotate continuously and adapt to window size.
 - **点击散开**：在任意位置点击，就地绽放一小簇花瓣并逐渐消散。
@@ -63,8 +63,8 @@ sakura=Plugins/sakura
 | 日间 `day`（默认） | 粉白渐变背景 + 奶白磨砂面板 / pink-white background, milky frosted panels |
 | 夜间 `night` | 深色背景 + 粉色半透明毛玻璃面板 / dark background, translucent pink glass panels |
 
-- 切换方式：点击右上角圆形樱花按钮；选择保存在 `localStorage`（键 `sakura.theme`），下次启动沿用。
-  Toggle with the round sakura button in the top-right corner; the choice is stored in `localStorage` (`sakura.theme`) and reused on next launch.
+- 切换方式：点击右上角圆形樱花按钮。选择只在本次运行内有效——宿主的 WebView 每次启动使用临时配置目录，`localStorage` 不跨重启，重启后回到默认主题。
+  Toggle with the round sakura button in the top-right corner. The choice only lasts for the current run: the host WebView uses a temporary profile per launch, so `localStorage` does not survive a restart and the default theme comes back.
 - 夜间样式由 `sakura.js` 按自身所在目录注入 `sakura-night.css`（宿主 `plugin.ini` 的 `Style` 只能声明一个文件），全部规则挂在 `html[data-sakura-theme="night"]` 下，未切到夜间时完全不生效。
   The night stylesheet is injected by `sakura.js` from its own directory; every rule is scoped to `html[data-sakura-theme="night"]`, so it stays inert in day mode.
 - 控制台可直接切换 / From DevTools: `window.sakuraUi.setTheme('night')`、`window.sakuraUi.toggleTheme()`、`window.sakuraUi.getTheme()`。
