@@ -40,8 +40,8 @@ A sakura-styled theme for **Blazor CNCNet Client**: soft pink palette, rounded c
 sakura=Plugins/sakura
 ```
 
-3. 重启客户端，在「设置 → 界面主题」里选「樱花 · 日间」或「樱花 · 夜间」。
-   Restart the client and pick *Sakura · Day* or *Sakura · Night* under Settings → Interface theme.
+3. 重启客户端，在「设置 → 界面主题」里选「樱花」（列表中出现两次，靠副标题区分：`粉白` 为日间版、`深色粉玻璃` 为夜间版）。
+   Restart the client and pick *Sakura* under Settings → Interface theme. It appears twice; the subtitle tells them apart (`粉白` = day, `深色粉玻璃` = night).
 
 > 目录名可自定义，但 `[Plugins]` 的键必须与 `plugin.ini` 的 `Id` 一致。
 > The folder name is free, but the `[Plugins]` key must match `Id` in `plugin.ini`.
