@@ -304,28 +304,6 @@ input.set-text:focus, input.set-num:focus, select.set-select:focus, .map-search:
   outline: none !important;
 }
 
-/* 设置页下拉框：去掉系统箭头，换成主题色 V 形，避免默认白色小三角
-   （只在设置页使用，其它页面下拉保持各自样式） */
-select.set-select {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  padding-right: 30px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23d4708f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 10px center !important;
-  background-size: 12px 8px !important;
-}
-
-/* 展开后的候选列表：按主题配色，避免系统默认白底黑字 / 深灰底 */
-select.set-select option {
-  background-color: #fff7fa !important;
-  color: #4b2a36 !important;
-}
-select.set-select option:checked {
-  background-color: #f7a8c0 !important;
-  color: #ffffff !important;
-}
-
 .set-toggle input:checked + .tk {
   border-color: #e8779e !important;
   background: rgba(247, 154, 184, .3) !important;

@@ -242,20 +242,6 @@ select.set-select:focus,
   background: rgba(255, 158, 192, .3) !important;
 }
 
-/* 设置页下拉框箭头与候选列表（夜间：浅粉箭头 + 深梅底） */
-select.set-select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23ffb3cd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-}
-
-select.set-select option {
-  background-color: #2b1622 !important;
-  color: #f7dbe5 !important;
-}
-select.set-select option:checked {
-  background-color: #b3567c !important;
-  color: #ffffff !important;
-}
-
 /* ── 7. 列表行 / 标签页 / 徽标 / 提示条 ───────────────────────── */
 .pm-tab.active,
 .pm-mode-btn.active,
