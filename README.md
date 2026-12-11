@@ -10,8 +10,8 @@ A sakura-styled theme for **Blazor CNCNet Client**: soft pink palette, rounded c
 
 - **整体风格**：设计变量、面板、按钮、输入框、标签页、滚动条、弹窗一起换成樱花观感（圆角、柔和投影、磨砂），不是只换颜色。
   **Full restyle**: tokens, panels, buttons, inputs, tabs, scrollbars and dialogs are all restyled (rounded corners, soft shadows, frosted glass) — not just colors.
-- **两套主题**：日间版（粉白）与夜间版（深色背景 + 粉色樱花毛玻璃）同在一个插件里，右上角樱花按钮一键切换。
-  **Two themes**: a day variant (pink/white) and a night variant (dark background + translucent pink glass) ship in one plugin; switch with the sakura button in the top-right corner.
+- **两套主题**：日间版（粉白）与夜间版（深色背景 + 粉色樱花毛玻璃）作为两套主题注册进客户端「设置 → 界面主题」，与内置主题同权、重启保留。
+  **Two themes**: a day variant (pink/white) and a night variant (dark background + translucent pink glass) are registered into the client's *Settings → Interface theme* list, on par with built-in themes and persisted across restarts.
 - **动态背景**：花瓣持续飘落（带摆动、旋转、透明度差异），自动适配窗口尺寸。
   **Animated background**: petals drift, sway and rotate continuously and adapt to window size.
 - **点击散开**：在任意位置点击，就地绽放一小簇花瓣并逐渐消散。
@@ -40,17 +40,20 @@ A sakura-styled theme for **Blazor CNCNet Client**: soft pink palette, rounded c
 sakura=Plugins/sakura
 ```
 
-3. 重启客户端。/ Restart the client.
+3. 重启客户端，在「设置 → 界面主题」里选「樱花 · 日间」或「樱花 · 夜间」。
+   Restart the client and pick *Sakura · Day* or *Sakura · Night* under Settings → Interface theme.
 
 > 目录名可自定义，但 `[Plugins]` 的键必须与 `plugin.ini` 的 `Id` 一致。
 > The folder name is free, but the `[Plugins]` key must match `Id` in `plugin.ini`.
 
 ## 工作原理 / How It Works
 
-- `sakura.css` 在宿主 `app.css` 与主题 CSS 之后注入，设计变量统一带 `!important`，因此可以覆盖任意内置主题；同时关闭宿主自带的背景层（星粒 / 极光 / 网格 / 扫描线 / 暗角）。
-  `sakura.css` is injected after `app.css` and theme CSS and uses `!important` tokens, so it overrides any built-in theme; it also hides the host background layers.
-- `sakura.js` 创建两层全屏画布（都不拦截鼠标）：
-  `sakura.js` creates two full-screen canvases (both `pointer-events: none`):
+- `plugin.ini` 用两段 `[Theme.*]` 把日间/夜间注册成客户端主题；宿主只在主题被选中期间注入对应的 CSS，切到别的主题就移除，所以插件不会污染其它主题。
+  Two `[Theme.*]` blocks register the day/night variants as client themes. The host injects their CSS only while selected and removes it when switching away, so the plugin never leaks into other themes.
+- 主题 CSS 同时关闭宿主自带的背景层（星粒 / 极光 / 网格 / 扫描线 / 暗角），设计变量统一带 `!important`，可覆盖任意内置主题。
+  The theme CSS also hides the host background layers (stars / aurora / grid / scanlines / vignette) and uses `!important` tokens, so it overrides any built-in theme.
+- `sakura.js` 常驻注入，但**只在当前主题是 `sakura-*` 时**才创建两层全屏画布（都不拦截鼠标），切走立即销毁：
+  `sakura.js` is always loaded but only creates its two full-screen canvases (both `pointer-events: none`) while the active theme is `sakura-*`, and destroys them on switch:
   - `sk-bg`（内容之下）：持续飘落的花瓣 / ambient falling petals, behind the UI
   - `sk-fx`（内容之上）：点击散开特效 / click bursts, above the UI
 - 渲染优先使用宿主已全局加载的 PixiJS v8（`lib/pixi.min.js`），花瓣贴图用 Canvas 现场绘制，不依赖任何图片或 CDN。
@@ -58,26 +61,25 @@ sakura=Plugins/sakura
 
 ## 两套主题 / Two Themes
 
-| 主题 / Theme | 说明 / Look |
+| 主题键 / Key | 说明 / Look |
 | --- | --- |
-| 日间 `day`（默认） | 粉白渐变背景 + 奶白磨砂面板 / pink-white background, milky frosted panels |
-| 夜间 `night` | 深色背景 + 粉色半透明毛玻璃面板 / dark background, translucent pink glass panels |
+| `sakura-day` | 粉白渐变背景 + 奶白磨砂面板 / pink-white background, milky frosted panels |
+| `sakura-night` | 深色背景 + 粉色半透明毛玻璃面板 / dark background, translucent pink glass panels |
 
-- 切换方式：点击右上角圆形樱花按钮。选择只在本次运行内有效——宿主的 WebView 每次启动使用临时配置目录，`localStorage` 不跨重启，重启后回到默认主题。
-  Toggle with the round sakura button in the top-right corner. The choice only lasts for the current run: the host WebView uses a temporary profile per launch, so `localStorage` does not survive a restart and the default theme comes back.
-- 夜间样式由 `sakura.js` 按自身所在目录注入 `sakura-night.css`（宿主 `plugin.ini` 的 `Style` 只能声明一个文件），全部规则挂在 `html[data-sakura-theme="night"]` 下，未切到夜间时完全不生效。
-  The night stylesheet is injected by `sakura.js` from its own directory; every rule is scoped to `html[data-sakura-theme="night"]`, so it stays inert in day mode.
-- 控制台可直接切换 / From DevTools: `window.sakuraUi.setTheme('night')`、`window.sakuraUi.toggleTheme()`、`window.sakuraUi.getTheme()`。
-- 想改默认主题：把 `sakura.js` 里 `readTheme()` 的回退值 `'day'` 改成 `'night'`。
-  To change the default, edit the `'day'` fallback in `readTheme()`.
+- 切换：「设置 → 界面主题」下拉；选择写入 `ClientSettings.ini` 的 `[MultiPlayer] Theme`，重启保留。
+  Switch in *Settings → Interface theme*; the choice is stored in `ClientSettings.ini [MultiPlayer] Theme` and survives restarts.
+- 宿主通过 `<html data-theme="sakura-day|sakura-night">` 告知当前主题，`sakura.js` 用它判断是否该显示花瓣。
+  The host exposes the active theme via `<html data-theme="sakura-day|sakura-night">`, which `sakura.js` uses to decide whether petals should run.
+- 两套主题的样式都以 `sakura.css` 为基础，夜间额外叠加 `sakura-night.css`（`plugin.ini` 的 `Style` 用逗号声明，后者覆盖前者）。
+  Both build on `sakura.css`; the night variant additionally loads `sakura-night.css` (comma-separated `Style`, later overrides earlier).
 
 ## 自定义 / Customization
 
 | 想改什么 / What | 改哪里 / Where |
 | --- | --- |
 | 配色、圆角、面板/按钮样式 / colors, radius, component styles | `sakura.css` 顶部 `:root` 变量与各组件块 / `:root` variables and component blocks |
-| 夜间版配色与毛玻璃透明度 / night palette and glass opacity | `sakura-night.css` 顶部 `html[data-sakura-theme="night"]` 变量块 / the variable block at the top |
-| 切换按钮位置与样式 / toggle button position and style | `sakura.css` 第 14 节 `.sk-toggle`（夜间配色在 `sakura-night.css` 末尾） |
+| 夜间版配色与毛玻璃透明度 / night palette and glass opacity | `sakura-night.css` 顶部 `:root, body` 变量块 / the variable block at the top |
+| 主题在设置里的名字/副标题 / theme names in Settings | `plugin.ini` 的 `[Theme.*]` 的 `Name` / `Hint` |
 | 花瓣数量、大小、速度 / petal count, size, speed | `sakura.js` 的 `ambientCount()` 与 `spawnAmbient()` |
 | 点击散开数量与力度 / burst count and force | `sakura.js` 的 `burst()` |
 | 花瓣形状与配色 / petal shape and colors | `sakura.js` 的 `makePetalCanvas()` 与 `TINTS` |
@@ -87,20 +89,20 @@ Restart the client after changes (assets are injected on the layout's first rend
 
 ## 调试 / Debugging
 
-- 浏览器 DevTools 控制台：`window.sakuraUi.ping()` 返回 `true` 说明脚本已挂载；`window.sakuraUi.burst(x, y)` 可手动触发一次散开；`window.sakuraUi.setTheme('night' | 'day')` 切换主题。
-  In DevTools: `window.sakuraUi.ping()` returns `true` once mounted; `window.sakuraUi.burst(x, y)` triggers a burst manually; `window.sakuraUi.setTheme('night' | 'day')` switches the theme.
-- 样式未生效：确认 `[Plugins]` 登记无误、插件日志里有「纯资源插件已启用：sakura」，并检查 `link[data-plugin="sakura"]` 是否 404。
-  Styles not applied: check the `[Plugins]` entry, the "pure asset plugin enabled: sakura" log line, and whether `link[data-plugin="sakura"]` returns 404.
-- 没有花瓣：确认 `typeof PIXI !== 'undefined'`；若 PixiJS 缺失会自动回退到 Canvas 2D。系统开启「减少动态效果」时不会播放动画。
-  No petals: check `typeof PIXI !== 'undefined'` (Canvas 2D fallback otherwise). Animation is disabled when reduced motion is requested.
+- 浏览器 DevTools 控制台：`window.sakuraUi.ping()` 返回 `true` 说明脚本已加载；`window.sakuraUi.isActive()` 表示当前是否樱花主题；`window.sakuraUi.burst(x, y)` 可手动触发一次散开。
+  In DevTools: `window.sakuraUi.ping()` returns `true` once loaded; `window.sakuraUi.isActive()` tells whether a sakura theme is active; `window.sakuraUi.burst(x, y)` triggers a burst manually.
+- 主题没出现在设置里：确认 `[Plugins]` 登记无误，日志有「纯资源插件已启用：sakura … 主题=sakura-day,sakura-night」与「插件主题已加载」；被 `[UI] HiddenThemes` 隐藏也会不显示。
+  Theme missing from Settings: check the `[Plugins]` entry and the log lines above; `[UI] HiddenThemes` can also hide it.
+- 没有花瓣：确认当前主题是樱花主题（`isActive()`），以及 `typeof PIXI !== 'undefined'`（缺失时自动回退 Canvas 2D）。系统开启「减少动态效果」时只画静态花瓣。
+  No petals: confirm a sakura theme is active (`isActive()`) and `typeof PIXI !== 'undefined'` (Canvas 2D fallback otherwise). Only a static frame is drawn under reduced motion.
 
 ## 目录结构 / Repository Layout
 
 ```
 blazor-cncnet-client-plugin-sakura/
 ├─ README.md
-├─ plugin.ini           # 插件自描述 / plugin manifest
-├─ sakura.css           # 日间版样式 / day theme styles
-├─ sakura-night.css     # 夜间版样式 / night theme styles
-└─ sakura.js            # 花瓣飘落、点击散开、主题切换 / petals, click burst, theme toggle
+├─ plugin.ini           # 插件自描述 + 两套主题声明 / manifest with theme declarations
+├─ sakura.css           # 日间版样式（夜间基础）/ day styles, base for night
+├─ sakura-night.css     # 夜间版覆盖 / night overrides
+└─ sakura.js            # 花瓣飘落与点击散开 / petals and click burst
 ```

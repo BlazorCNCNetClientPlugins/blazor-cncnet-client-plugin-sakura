@@ -1,19 +1,19 @@
 /* ════════════════════════════════════════════════════════════════
    樱花主题 · 夜间版（深色背景 + 粉色樱花毛玻璃）
    ────────────────────────────────────────────────────────────────
-   由 sakura.js 按自身所在目录注入（宿主 plugin.ini 的 Style 只声明一个文件）。
-   全部规则都挂在 html[data-sakura-theme="night"] 下，未切到夜间时完全不生效，
-   因此与日间版 sakura.css 可以同时加载、互不影响。
+   作为独立主题「sakura-night」的样式表，由宿主在选中该主题时注入、
+   切走即移除（plugin.ini 的 [Theme.sakura-night] 声明），因此这里的规则
+   无需再套作用域前缀；它总在 sakura.css 之后加载，同优先级下覆盖日间值。
 
    做法：
    - 日间版里绝大多数组件规则都读 CSS 变量（--panel / --wl-* / --surface-* / --text），
-     这里只需在夜间作用域重定义这些变量，结构规则自动跟着变；
+     这里只需重定义这些变量，结构规则自动跟着变；
    - 日间版里写死的浅色字面值（#fff5f8 / #b05378 / #7a2f4b 等）在这里逐条覆盖。
    ════════════════════════════════════════════════════════════════ */
 
 /* ── 1. 设计变量（夜间） ─────────────────────────────────────── */
-html[data-sakura-theme="night"],
-html[data-sakura-theme="night"] body {
+:root,
+body {
   --cyan: #ff9ec0 !important;
   --cyan-soft: #ffc9dc !important;
   --cyan-deep: #7a3550 !important;
@@ -89,10 +89,10 @@ html[data-sakura-theme="night"] body {
 }
 
 /* ── 2. 背景与全局 ───────────────────────────────────────────── */
-html[data-sakura-theme="night"] { color-scheme: dark !important; }
+{ color-scheme: dark !important; }
 
-html[data-sakura-theme="night"],
-html[data-sakura-theme="night"] body {
+:root,
+body {
   background:
     radial-gradient(1100px 760px at 10% -12%, rgba(232, 119, 158, .24) 0%, transparent 62%),
     radial-gradient(900px 640px at 100% 0%, rgba(160, 120, 220, .20) 0%, transparent 58%),
@@ -102,41 +102,41 @@ html[data-sakura-theme="night"] body {
   color: var(--text) !important;
 }
 
-html[data-sakura-theme="night"] ::selection {
+::selection {
   background: rgba(255, 158, 192, .34) !important;
   color: #ffffff !important;
 }
 
-html[data-sakura-theme="night"] :focus-visible {
+:focus-visible {
   outline: 2px solid rgba(255, 158, 192, .8) !important;
 }
 
-html[data-sakura-theme="night"] a,
-html[data-sakura-theme="night"] .btn-link { color: #ff9ec0 !important; }
+a,
+.btn-link { color: #ff9ec0 !important; }
 
 /* ── 3. 滚动条 ───────────────────────────────────────────────── */
-html[data-sakura-theme="night"] * {
+* {
   scrollbar-color: rgba(255, 190, 212, .42) rgba(255, 255, 255, .05) !important;
 }
-html[data-sakura-theme="night"] *::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05) !important; }
-html[data-sakura-theme="night"] *::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05) !important; }
+*::-webkit-scrollbar-thumb {
   background: rgba(255, 190, 212, .42) !important;
   border: 2px solid rgba(27, 16, 34, .9) !important;
 }
-html[data-sakura-theme="night"] *::-webkit-scrollbar-thumb:hover { background: #ff9ec0 !important; }
+*::-webkit-scrollbar-thumb:hover { background: #ff9ec0 !important; }
 
 /* ── 4. 面板：粉色毛玻璃（半透明 + 更强模糊） ─────────────────── */
-html[data-sakura-theme="night"] .panel,
-html[data-sakura-theme="night"] .lb-panel,
-html[data-sakura-theme="night"] .gl-panel,
-html[data-sakura-theme="night"] .set-panel,
-html[data-sakura-theme="night"] .msgbox,
-html[data-sakura-theme="night"] .game-detail,
-html[data-sakura-theme="night"] .cr-panel,
-html[data-sakura-theme="night"] .pm-panel,
-html[data-sakura-theme="night"] .gload-center,
-html[data-sakura-theme="night"] .env-check,
-html[data-sakura-theme="night"] .stats-total {
+.panel,
+.lb-panel,
+.gl-panel,
+.set-panel,
+.msgbox,
+.game-detail,
+.cr-panel,
+.pm-panel,
+.gload-center,
+.env-check,
+.stats-total {
   background: var(--panel) !important;
   border: 1px solid var(--line) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
@@ -144,218 +144,210 @@ html[data-sakura-theme="night"] .stats-total {
   -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
 }
 
-html[data-sakura-theme="night"] .msgbox-overlay,
-html[data-sakura-theme="night"] .modal-overlay {
+.msgbox-overlay,
+.modal-overlay {
   background: rgba(10, 4, 14, .5) !important;
   backdrop-filter: blur(6px) !important;
 }
 
-html[data-sakura-theme="night"] .panel .ph,
-html[data-sakura-theme="night"] .lb-ph,
-html[data-sakura-theme="night"] .gl-ph,
-html[data-sakura-theme="night"] .mb-head,
-html[data-sakura-theme="night"] .gd-head,
-html[data-sakura-theme="night"] .cr-head,
-html[data-sakura-theme="night"] .pm-head {
+.panel .ph,
+.lb-ph,
+.gl-ph,
+.mb-head,
+.gd-head,
+.cr-head,
+.pm-head {
   background: linear-gradient(90deg, rgba(255, 158, 192, .22), rgba(255, 158, 192, 0)) !important;
   border-bottom: 1px solid var(--wl-seam) !important;
   color: #ffc9dc !important;
 }
 
 /* ── 5. 按钮 ─────────────────────────────────────────────────── */
-html[data-sakura-theme="night"] .mb-btn:hover,
-html[data-sakura-theme="night"] .mbtn:hover,
-html[data-sakura-theme="night"] .env-check .btn:hover,
-html[data-sakura-theme="night"] .exw-btn:hover,
-html[data-sakura-theme="night"] .mt-btn:hover,
-html[data-sakura-theme="night"] .diff-btn:hover,
-html[data-sakura-theme="night"] .stats-tab:hover,
-html[data-sakura-theme="night"] .load-tab:hover,
-html[data-sakura-theme="night"] .pm-mode-btn:hover,
-html[data-sakura-theme="night"] .privacy-links .link:hover,
-html[data-sakura-theme="night"] .go-preset-btn:hover,
-html[data-sakura-theme="night"] .gl-reset:hover,
-html[data-sakura-theme="night"] .fl-reset:hover,
-html[data-sakura-theme="night"] .hud .hm:hover {
+.mb-btn:hover,
+.mbtn:hover,
+.env-check .btn:hover,
+.exw-btn:hover,
+.mt-btn:hover,
+.diff-btn:hover,
+.stats-tab:hover,
+.load-tab:hover,
+.pm-mode-btn:hover,
+.privacy-links .link:hover,
+.go-preset-btn:hover,
+.gl-reset:hover,
+.fl-reset:hover,
+.hud .hm:hover {
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .35) !important;
 }
 
-html[data-sakura-theme="night"] .mb-btn.primary.ready-btn { color: #ffc9dc !important; }
+.mb-btn.primary.ready-btn { color: #ffc9dc !important; }
 
-html[data-sakura-theme="night"] .exw-btn.cancel:hover,
-html[data-sakura-theme="night"] .ctx-item.warn:hover,
-html[data-sakura-theme="night"] .hud .hm.hm-out:hover,
-html[data-sakura-theme="night"] .ai-remove:hover,
-html[data-sakura-theme="night"] .gd-close:hover,
-html[data-sakura-theme="night"] .pt-close:hover,
-html[data-sakura-theme="night"] .pm-close:hover,
-html[data-sakura-theme="night"] .gop-close:hover {
+.exw-btn.cancel:hover,
+.ctx-item.warn:hover,
+.hud .hm.hm-out:hover,
+.ai-remove:hover,
+.gd-close:hover,
+.pt-close:hover,
+.pm-close:hover,
+.gop-close:hover {
   border-color: #ff7a8c !important;
   color: #ffd0d6 !important;
   background: rgba(255, 122, 140, .16) !important;
 }
 
 /* ── 6. 表单控件 ─────────────────────────────────────────────── */
-html[data-sakura-theme="night"] .lg-input,
-html[data-sakura-theme="night"] .lb-search,
-html[data-sakura-theme="night"] .ci-field,
-html[data-sakura-theme="night"] .ci-color,
-html[data-sakura-theme="night"] .pm-field,
-html[data-sakura-theme="night"] .cr-field input,
-html[data-sakura-theme="night"] .cr-field select,
-html[data-sakura-theme="night"] .gl-select,
-html[data-sakura-theme="night"] .gl-input,
-html[data-sakura-theme="night"] .lt-select,
-html[data-sakura-theme="night"] .lt-chan-btn,
-html[data-sakura-theme="night"] .fl-select,
-html[data-sakura-theme="night"] select.set-select,
-html[data-sakura-theme="night"] input.set-text,
-html[data-sakura-theme="night"] input.set-num,
-html[data-sakura-theme="night"] .ro-row select,
-html[data-sakura-theme="night"] .ai-select,
-html[data-sakura-theme="night"] .eo-preset,
-html[data-sakura-theme="night"] .eo-map-sel,
-html[data-sakura-theme="night"] .ally-preset,
-html[data-sakura-theme="night"] .ally-sel,
-html[data-sakura-theme="night"] .gl-start,
-html[data-sakura-theme="night"] .ai-level,
-html[data-sakura-theme="night"] .icon-sel-btn,
-html[data-sakura-theme="night"] .map-search {
+.lg-input,
+.lb-search,
+.ci-field,
+.ci-color,
+.pm-field,
+.cr-field input,
+.cr-field select,
+.gl-select,
+.gl-input,
+.lt-select,
+.lt-chan-btn,
+.fl-select,
+select.set-select,
+input.set-text,
+input.set-num,
+.ro-row select,
+.ai-select,
+.eo-preset,
+.eo-map-sel,
+.ally-preset,
+.ally-sel,
+.gl-start,
+.ai-level,
+.icon-sel-btn,
+.map-search {
   border: 1px solid rgba(255, 190, 212, .36) !important;
 }
 
-html[data-sakura-theme="night"] .lg-input:focus,
-html[data-sakura-theme="night"] .lb-search:focus,
-html[data-sakura-theme="night"] .ci-field:focus,
-html[data-sakura-theme="night"] .pm-field:focus,
-html[data-sakura-theme="night"] input.set-text:focus,
-html[data-sakura-theme="night"] input.set-num:focus,
-html[data-sakura-theme="night"] select.set-select:focus,
-html[data-sakura-theme="night"] .map-search:focus {
+.lg-input:focus,
+.lb-search:focus,
+.ci-field:focus,
+.pm-field:focus,
+input.set-text:focus,
+input.set-num:focus,
+select.set-select:focus,
+.map-search:focus {
   border-color: #ff9ec0 !important;
   box-shadow: 0 0 0 3px rgba(255, 158, 192, .25) !important;
 }
 
-html[data-sakura-theme="night"] .set-toggle input:checked + .tk {
+.set-toggle input:checked + .tk {
   border-color: #ff9ec0 !important;
   background: rgba(255, 158, 192, .3) !important;
 }
 
 /* ── 7. 列表行 / 标签页 / 徽标 / 提示条 ───────────────────────── */
-html[data-sakura-theme="night"] .pm-tab.active,
-html[data-sakura-theme="night"] .pm-mode-btn.active,
-html[data-sakura-theme="night"] .stats-tab.active,
-html[data-sakura-theme="night"] .load-tab.active {
+.pm-tab.active,
+.pm-mode-btn.active,
+.stats-tab.active,
+.load-tab.active {
   color: #ffd3e2 !important;
   background: rgba(255, 158, 192, .2) !important;
   border-color: rgba(255, 190, 212, .55) !important;
 }
 
-html[data-sakura-theme="night"] .gt-badge.host,
-html[data-sakura-theme="night"] .ch-admin,
-html[data-sakura-theme="night"] .replay-player.rec,
-html[data-sakura-theme="night"] .map-dl {
+.gt-badge.host,
+.ch-admin,
+.replay-player.rec,
+.map-dl {
   border-color: rgba(255, 190, 212, .5) !important;
   color: #ffd3e2 !important;
   background: rgba(255, 158, 192, .16) !important;
 }
 
-html[data-sakura-theme="night"] .inv-toast,
-html[data-sakura-theme="night"] .map-dl,
-html[data-sakura-theme="night"] .toast,
-html[data-sakura-theme="night"] #toast {
+.inv-toast,
+.map-dl,
+.toast,
+#toast {
   background: rgba(44, 24, 52, .9) !important;
   color: var(--text) !important;
   border: 1px solid rgba(255, 190, 212, .45) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .4) !important;
 }
-html[data-sakura-theme="night"] .inv-toast .inv-head {
+.inv-toast .inv-head {
   color: #ffc9dc !important;
   background: rgba(255, 158, 192, .18) !important;
 }
 
-html[data-sakura-theme="night"] .spawn-dot { border-color: #ff9ec0 !important; }
-html[data-sakura-theme="night"] .spawn-dot:hover { box-shadow: 0 0 0 2px rgba(255, 158, 192, .45) !important; }
-html[data-sakura-theme="night"] .spawn-dot.self {
+.spawn-dot { border-color: #ff9ec0 !important; }
+.spawn-dot:hover { box-shadow: 0 0 0 2px rgba(255, 158, 192, .45) !important; }
+.spawn-dot.self {
   border-color: #ff9ec0 !important;
   box-shadow: 0 0 0 2px rgba(255, 158, 192, .5) !important;
 }
-html[data-sakura-theme="night"] .sp-local { background: rgba(255, 158, 192, .16) !important; }
+.sp-local { background: rgba(255, 158, 192, .16) !important; }
 
 /* ── 8. 顶栏 / 底栏 / 图标槽 ─────────────────────────────────── */
-html[data-sakura-theme="night"] .hud,
-html[data-sakura-theme="night"] .hud-topbar,
-html[data-sakura-theme="night"] .foot,
-html[data-sakura-theme="night"] .footer-bar {
+.hud,
+.hud-topbar,
+.foot,
+.footer-bar {
   background: rgba(40, 22, 48, .55) !important;
   border-color: rgba(255, 190, 212, .22) !important;
   color: var(--text-2) !important;
 }
 
-html[data-sakura-theme="night"] .mb-ic,
-html[data-sakura-theme="night"] .exw-ic,
-html[data-sakura-theme="night"] .mbtn .ic,
-html[data-sakura-theme="night"] .set-nav-ic {
+.mb-ic,
+.exw-ic,
+.mbtn .ic,
+.set-nav-ic {
   background: rgba(255, 190, 212, .14) !important;
   border: 1px solid rgba(255, 190, 212, .34) !important;
   color: #ffb3cd !important;
 }
 
 /* ── 9. 主菜单视口与标识 ─────────────────────────────────────── */
-html[data-sakura-theme="night"] .logobar { color: #ff9ec0 !important; }
-html[data-sakura-theme="night"] .logobar span[style] { color: #ffb3cd !important; }
+.logobar { color: #ff9ec0 !important; }
+.logobar span[style] { color: #ffb3cd !important; }
 
-html[data-sakura-theme="night"] .viewport {
+.viewport {
   background: rgba(20, 10, 26, .6) !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, .45) !important;
 }
-html[data-sakura-theme="night"] .viewport .mm-video { background: #120a18 !important; }
+.viewport .mm-video { background: #120a18 !important; }
 
 /* ── 10. 其他插件浮层（如主菜单小贴士） ───────────────────────── */
-html[data-sakura-theme="night"] .tp-tips {
+.tp-tips {
   border: 1px solid rgba(255, 190, 212, .42) !important;
   border-left: 3px solid #ff9ec0 !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .4) !important;
 }
-html[data-sakura-theme="night"] .tp-tips-ic { color: #ff9ec0 !important; }
+.tp-tips-ic { color: #ff9ec0 !important; }
 
 /* ── 11. 地图列表 ─────────────────────────────────────────────── */
-html[data-sakura-theme="night"] .map-list {
+.map-list {
   background: rgba(255, 255, 255, .05) !important;
   border: 1px solid rgba(255, 190, 212, .26) !important;
 }
-html[data-sakura-theme="night"] .map-list-item:hover { background: rgba(255, 190, 212, .12) !important; }
-html[data-sakura-theme="night"] .map-list-item.sel {
+.map-list-item:hover { background: rgba(255, 190, 212, .12) !important; }
+.map-list-item.sel {
   background: linear-gradient(90deg, rgba(247, 154, 184, .4), rgba(247, 154, 184, .12)) !important;
   color: #ffffff !important;
   box-shadow: inset 3px 0 0 #ff9ec0 !important;
 }
-html[data-sakura-theme="night"] .map-list-item .ml-star { color: #ff9ec0 !important; }
+.map-list-item .ml-star { color: #ff9ec0 !important; }
 
 /* ── 12. 浅底白字兜底在夜间反过来：文字用亮粉 ─────────────────── */
-html[data-sakura-theme="night"] .mb-title,
-html[data-sakura-theme="night"] .lt-title,
-html[data-sakura-theme="night"] .st-title { color: #ffc9dc !important; }
+.mb-title,
+.lt-title,
+.st-title { color: #ffc9dc !important; }
 
-html[data-sakura-theme="night"] .cm-chip {
+.cm-chip {
   color: #ffd3e2 !important;
   border-color: rgba(255, 190, 212, .45) !important;
   background: rgba(255, 158, 192, .16) !important;
 }
 
-html[data-sakura-theme="night"] .ctx-item:hover,
-html[data-sakura-theme="night"] .pm-tab:hover,
-html[data-sakura-theme="night"] .chat-link:hover,
-html[data-sakura-theme="night"] .ai-add:hover,
-html[data-sakura-theme="night"] .tunnel-item:hover,
-html[data-sakura-theme="night"] .invite-item:hover { color: #ffffff !important; }
+.ctx-item:hover,
+.pm-tab:hover,
+.chat-link:hover,
+.ai-add:hover,
+.tunnel-item:hover,
+.invite-item:hover { color: #ffffff !important; }
 
-/* ── 13. 主题切换按钮（夜间配色） ─────────────────────────────── */
-html[data-sakura-theme="night"] .sk-toggle {
-  color: #ffb3cd;
-  background: rgba(255, 190, 212, .14);
-  border-color: rgba(255, 190, 212, .45);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
-}
-html[data-sakura-theme="night"] .sk-toggle:hover { background: rgba(255, 190, 212, .26); }

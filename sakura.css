@@ -1,7 +1,9 @@
 /* ════════════════════════════════════════════════════════════════
-   樱花主题（Sakura）—— 纯资源插件样式
+   樱花主题（Sakura）—— 日间版样式 / 夜间版基础样式
    ────────────────────────────────────────────────────────────────
-   由宿主以 <link> 注入（cncnet.injectCss），在 app.css 与主题 CSS 之后加载。
+   作为主题样式表由宿主按需注入（plugin.ini 的 [Theme.sakura-day]、
+   [Theme.sakura-night] 都引用本文件），未选中樱花主题时不存在对应 <link>，
+   因此规则无需作用域前缀；夜间版在其后加载并覆盖变量。
    目标：整体换成樱花风格 —— 粉白配色、圆润边角、柔和投影、磨砂面板，
    而不只是替换颜色。
 
@@ -422,32 +424,3 @@ input.set-text:focus, input.set-num:focus, select.set-select:focus, .map-search:
 .ai-add:hover, .tunnel-item:hover, .invite-item:hover {
   color: #7a2f4b !important;
 }
-
-/* ── 14. 主题切换按钮（日间配色；夜间配色见 sakura-night.css） ── */
-.sk-toggle {
-  position: fixed;
-  top: 12px;
-  right: 14px;
-  z-index: 9996;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: #e8779e;
-  background: rgba(255, 255, 255, .78);
-  border: 1px solid rgba(232, 119, 158, .45);
-  border-radius: 50%;
-  box-shadow: 0 6px 16px rgba(214, 120, 150, .22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  cursor: pointer;
-  transition: transform .15s, box-shadow .15s, background .15s;
-}
-.sk-toggle:hover {
-  transform: translateY(-1px);
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(232, 119, 158, .3);
-}
-.sk-toggle:active { transform: translateY(0); }
