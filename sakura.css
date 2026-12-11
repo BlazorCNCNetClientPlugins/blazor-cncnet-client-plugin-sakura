@@ -1,0 +1,358 @@
+/* ════════════════════════════════════════════════════════════════
+   樱花主题（Sakura）—— 纯资源插件样式
+   ────────────────────────────────────────────────────────────────
+   由宿主以 <link> 注入（cncnet.injectCss），在 app.css 与主题 CSS 之后加载。
+   目标：整体换成樱花风格 —— 粉白配色、圆润边角、柔和投影、磨砂面板，
+   而不只是替换颜色。
+
+   约定：
+   - 设计变量统一用 !important，避免被宿主内置主题（:root / [data-theme]）覆盖；
+   - 组件层只覆盖背景 / 边框 / 圆角 / 阴影 / 文字色，不动布局与交互逻辑；
+   - 宿主背景层（星粒 / 极光 / 网格 / 扫描线 / 暗角）全部关闭，背景由本主题
+     的渐变 + sakura.js 的花瓣层接管。
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 设计变量 ─────────────────────────────────────────────── */
+:root,
+html,
+body {
+  /* 主色：樱粉 / 深玫 / 奶白 */
+  --cyan: #e8779e !important;
+  --cyan-soft: #f6b3c6 !important;
+  --cyan-deep: #8a3a58 !important;
+
+  --bg-0: #fff5f8 !important;
+  --bg-1: #ffe9f0 !important;
+  --bg-2: #fff0f5 !important;
+  --panel: rgba(255, 255, 255, .74) !important;
+  --line: rgba(232, 119, 158, .36) !important;
+
+  --text: #4b2a36 !important;
+  --text-2: #7a5562 !important;
+  --text-3: #a98692 !important;
+  --text-4: #c4a3ad !important;
+  --dim: #b98c99 !important;
+
+  --blue: #7aa7e8 !important;
+  --violet: #b08ad6 !important;
+  --gold: #e8a33d !important;
+  --red: #e0556b !important;
+  --ok: #5fb98a !important;
+
+  --surface-well: #fffafc !important;
+  --surface-field: #ffffff !important;
+  --surface-popup: #fff7fa !important;
+  --surface-button: #fff2f6 !important;
+  --button-primary: linear-gradient(180deg, #f79ab8, #ea6f98) !important;
+
+  /* 宿主引用但部分主题才定义的补充变量 */
+  --accent: #e8779e !important;
+  --danger: #e0556b !important;
+  --ink: #4b2a36 !important;
+  --ink-dim: #7a5562 !important;
+
+  /* 字体：去掉科技感标题字体，统一圆润的无衬线 */
+  --font-orbitron: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif !important;
+  --font-rajdhani: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif !important;
+
+  /* 圆角：整体从硬朗直角改为圆润 */
+  --rad: 14px !important;
+
+  /* 兼容「战场指挥」等内置主题的结构配方，统一改成柔和值 */
+  --wl-grain: none !important;
+  --wl-plate: rgba(255, 255, 255, .74) !important;
+  --wl-plate-bar: rgba(255, 240, 246, .9) !important;
+  --wl-edge: rgba(232, 119, 158, .36) !important;
+  --wl-plate-sh: 0 12px 32px rgba(214, 120, 150, .18) !important;
+  --wl-bar-sh: none !important;
+  --wl-well-edge: rgba(232, 119, 158, .3) !important;
+  --wl-well-sh: inset 0 1px 3px rgba(214, 120, 150, .12) !important;
+  --wl-press-sh: inset 0 2px 5px rgba(214, 120, 150, .2) !important;
+  --wl-key: linear-gradient(180deg, #ffffff, #ffeef4) !important;
+  --wl-key-edge: rgba(232, 119, 158, .45) !important;
+  --wl-key-sh: 0 2px 8px rgba(214, 120, 150, .16) !important;
+  --wl-key-hover: linear-gradient(180deg, #ffe3ec, #ffd3e2) !important;
+  --wl-key-hover-edge: #e8779e !important;
+  --wl-key-press: linear-gradient(180deg, #ffd3e2, #ffc2d6) !important;
+  --wl-key-press-edge: #d9668a !important;
+  --wl-row: transparent !important;
+  --wl-row-edge: rgba(232, 119, 158, .18) !important;
+  --wl-row-hover: rgba(247, 154, 184, .16) !important;
+  --wl-row-hover-edge: rgba(232, 119, 158, .4) !important;
+  --wl-sel: linear-gradient(90deg, rgba(247, 154, 184, .28), rgba(247, 154, 184, .08)) !important;
+  --wl-sel-edge: rgba(232, 119, 158, .6) !important;
+  --wl-sel-sh: inset 3px 0 0 #e8779e, inset 0 0 0 1px rgba(232, 119, 158, .25) !important;
+  --wl-sel-flat: inset 3px 0 0 #e8779e, inset 0 0 0 1px rgba(232, 119, 158, .3) !important;
+  --wl-focus: rgba(232, 119, 158, .6) !important;
+  --wl-focus-ring: 0 0 0 3px rgba(232, 119, 158, .25) !important;
+  --wl-seam: rgba(232, 119, 158, .22) !important;
+  --wl-seam-hi: none !important;
+  --wl-wear: none !important;
+  --wl-screws: none !important;
+  --wl-screws-bar: none !important;
+}
+
+/* ── 2. 背景与全局 ───────────────────────────────────────────── */
+html { color-scheme: light !important; }
+
+html,
+body {
+  background:
+    radial-gradient(1100px 760px at 10% -12%, #ffd6e4 0%, transparent 62%),
+    radial-gradient(900px 640px at 100% 0%, #ffe9d8 0%, transparent 58%),
+    radial-gradient(1000px 800px at 50% 120%, #f3e2f7 0%, transparent 60%),
+    linear-gradient(180deg, #fff7fa 0%, #ffeef4 48%, #f8eaf6 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--text) !important;
+}
+
+/* 宿主背景层全部关闭（花瓣层由 sakura.js 提供） */
+#bg-canvas,
+.aurora,
+.grid,
+.scan,
+.vig { display: none !important; }
+
+/* 部分主题用 body::before 铺背景层，这里置空 */
+body::before,
+body::after { background: none !important; }
+
+::selection { background: rgba(232, 119, 158, .28) !important; color: #4b2a36 !important; }
+
+:focus-visible { outline: 2px solid rgba(232, 119, 158, .7) !important; outline-offset: 2px !important; }
+
+a,
+.btn-link { color: #d4577f !important; }
+
+/* 花瓣画布：背景层在内容之下，点击特效层在内容之上（都不拦截鼠标） */
+canvas.sk-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: block;
+}
+canvas.sk-bg { z-index: 0; }
+canvas.sk-fx { z-index: 9990; }
+
+/* ── 3. 滚动条 ───────────────────────────────────────────────── */
+* { scrollbar-width: thin; scrollbar-color: #f3b7c9 #fff5f8 !important; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: #fff5f8 !important; }
+*::-webkit-scrollbar-thumb {
+  background: #f3b7c9 !important;
+  border: 2px solid #fff5f8 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+*::-webkit-scrollbar-thumb:hover { background: #e8779e !important; }
+
+/* ── 4. 面板：磨砂奶白 + 圆角 + 柔和粉影 ─────────────────────── */
+.panel,
+.lb-panel,
+.gl-panel,
+.set-panel,
+.msgbox,
+.game-detail,
+.cr-panel,
+.pm-panel,
+.gload-center,
+.env-check,
+.stats-total {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(214, 120, 150, .18), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+  backdrop-filter: blur(14px) saturate(1.08) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.08) !important;
+  clip-path: none !important;
+}
+
+/* 去掉内置主题的装饰层（磨损 / 螺丝 / 斜切角） */
+.panel::before, .panel::after,
+.lb-panel::before, .lb-panel::after,
+.gl-panel::before, .gl-panel::after,
+.set-panel::before, .set-panel::after,
+.msgbox::before, .msgbox::after,
+.game-detail::before, .game-detail::after,
+.cr-panel::before, .cr-panel::after,
+.pm-panel::before, .pm-panel::after,
+.gload-center::before, .gload-center::after,
+.env-check::before, .env-check::after,
+.stats-total::before, .stats-total::after {
+  content: none !important;
+  background: none !important;
+  animation: none !important;
+}
+
+.msgbox-overlay,
+.modal-overlay {
+  background: rgba(120, 60, 80, .26) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* 标题带：粉色渐隐 */
+.panel .ph, .lb-ph, .gl-ph, .mb-head, .gd-head, .cr-head, .pm-head {
+  background: linear-gradient(90deg, rgba(247, 154, 184, .2), rgba(247, 154, 184, 0)) !important;
+  border-bottom: 1px solid var(--wl-seam) !important;
+  box-shadow: none !important;
+  color: #b05378 !important;
+}
+
+/* ── 5. 按钮 ─────────────────────────────────────────────────── */
+.mb-btn, .mbtn, .env-check .btn, .exw-btn, .mt-btn, .diff-btn,
+.stats-tab, .load-tab, .pm-mode-btn, .privacy-links .link,
+.go-preset-btn, .gl-reset, .fl-reset, .hud .hm {
+  background: var(--wl-key) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--wl-key-edge) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--wl-key-sh) !important;
+  clip-path: none !important;
+  text-shadow: none !important;
+}
+
+.mb-btn:hover, .mbtn:hover, .env-check .btn:hover, .exw-btn:hover, .mt-btn:hover,
+.diff-btn:hover, .stats-tab:hover, .load-tab:hover, .pm-mode-btn:hover,
+.privacy-links .link:hover, .go-preset-btn:hover, .gl-reset:hover, .fl-reset:hover,
+.hud .hm:hover {
+  background: var(--wl-key-hover) !important;
+  border-color: var(--wl-key-hover-edge) !important;
+  color: #7a2f4b !important;
+  box-shadow: 0 4px 12px rgba(232, 119, 158, .22) !important;
+  filter: none !important;
+}
+
+.mb-btn:active, .mbtn:active, .env-check .btn:active, .exw-btn:active, .mt-btn:active,
+.diff-btn:active, .stats-tab:active, .load-tab:active, .pm-mode-btn:active,
+.go-preset-btn:active, .gl-reset:active, .fl-reset:active, .hud .hm:active {
+  background: var(--wl-key-press) !important;
+  border-color: var(--wl-key-press-edge) !important;
+  transform: translateY(1px) !important;
+}
+
+/* 一级按钮：樱粉渐变 + 白字 */
+.mb-btn.primary, .mbtn.primary, .env-check .btn.primary {
+  background: var(--button-primary) !important;
+  color: #ffffff !important;
+  border: 1px solid #e56a94 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 16px rgba(234, 111, 152, .34) !important;
+  clip-path: none !important;
+  text-shadow: none !important;
+}
+.mb-btn.primary::before, .mbtn.primary::before, .env-check .btn.primary::before {
+  content: none !important;
+}
+.mb-btn.primary:hover, .mbtn.primary:hover, .env-check .btn.primary:hover {
+  background: linear-gradient(180deg, #f9aec6, #ee7ea4) !important;
+  color: #ffffff !important;
+  filter: none !important;
+}
+.mb-btn.primary:active, .mbtn.primary:active, .env-check .btn.primary:active {
+  background: linear-gradient(180deg, #ee7ea4, #de5f8a) !important;
+  filter: none !important;
+}
+.mbtn.primary .cn, .mbtn.primary .en, .mbtn.primary .go { color: #ffffff !important; }
+.mbtn.primary .ic, .mbtn.primary:hover .ic {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, .5) !important;
+  box-shadow: none !important;
+}
+
+/* 「已就绪」等状态按钮：描边 + 左侧色条 */
+.mb-btn.primary.ready-btn {
+  background: var(--wl-key) !important;
+  color: #c2547c !important;
+  border: 1px solid var(--wl-sel-edge) !important;
+  box-shadow: inset 3px 0 0 #e8779e !important;
+}
+.mb-btn.primary.ready-btn:hover {
+  background: var(--wl-key-hover) !important;
+  border-color: #e8779e !important;
+  filter: none !important;
+}
+
+/* 危险操作：悬停转玫红 */
+.exw-btn.cancel:hover, .ctx-item.warn:hover, .hud .hm.hm-out:hover,
+.ai-remove:hover, .gd-close:hover, .pt-close:hover, .pm-close:hover, .gop-close:hover {
+  border-color: #e0556b !important;
+  color: #c23b52 !important;
+  background: #fff0f2 !important;
+}
+
+/* ── 6. 表单控件 ─────────────────────────────────────────────── */
+.lg-input, .lb-search, .ci-field, .ci-color, .pm-field, .cr-field input, .cr-field select,
+.gl-select, .gl-input, .lt-select, .lt-chan-btn, .fl-select, select.set-select,
+input.set-text, input.set-num, .ro-row select, .ai-select, .eo-preset, .eo-map-sel,
+.ally-preset, .ally-sel, .gl-start, .ai-level, .icon-sel-btn, .map-search {
+  background: var(--surface-field) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(232, 119, 158, .4) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--wl-well-sh) !important;
+}
+
+.lg-input:focus, .lb-search:focus, .ci-field:focus, .pm-field:focus,
+input.set-text:focus, input.set-num:focus, select.set-select:focus, .map-search:focus {
+  border-color: #e8779e !important;
+  box-shadow: 0 0 0 3px rgba(232, 119, 158, .2) !important;
+  outline: none !important;
+}
+
+.set-toggle input:checked + .tk {
+  border-color: #e8779e !important;
+  background: rgba(247, 154, 184, .3) !important;
+}
+
+/* ── 7. 列表行 / 标签页 / 徽标 ───────────────────────────────── */
+.pm-tab.active, .pm-mode-btn.active, .stats-tab.active, .load-tab.active {
+  color: #b05378 !important;
+  background: rgba(247, 154, 184, .18) !important;
+  border-color: rgba(232, 119, 158, .5) !important;
+}
+
+.gt-badge.host, .ch-admin, .replay-player.rec, .map-dl {
+  border-color: rgba(232, 119, 158, .5) !important;
+  color: #b05378 !important;
+  background: rgba(247, 154, 184, .14) !important;
+}
+
+.inv-toast, .map-dl, .toast, #toast {
+  background: #fff7fa !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(232, 119, 158, .45) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 28px rgba(214, 120, 150, .22) !important;
+}
+.inv-toast .inv-head { color: #b05378 !important; background: rgba(247, 154, 184, .16) !important; }
+
+.spawn-dot { border-color: #e8779e !important; }
+.spawn-dot:hover { box-shadow: 0 0 0 2px rgba(232, 119, 158, .45) !important; }
+.spawn-dot.self { border-color: #d4577f !important; box-shadow: 0 0 0 2px rgba(232, 119, 158, .5) !important; }
+.sp-local { background: rgba(247, 154, 184, .14) !important; }
+
+/* ── 8. 顶栏 / 底栏 / 图标槽 ─────────────────────────────────── */
+.hud, .hud-topbar, .foot, .footer-bar {
+  background: rgba(255, 255, 255, .62) !important;
+  border-color: rgba(232, 119, 158, .28) !important;
+  color: var(--text-2) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.mb-ic, .exw-ic, .mbtn .ic, .set-nav-ic {
+  background: #fff5f8 !important;
+  border: 1px solid rgba(232, 119, 158, .34) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: #e8779e !important;
+}
+
+/* ── 9. 文本兜底：避免继承到深色主题的浅色字 ─────────────────── */
+.panel, .lb-panel, .gl-panel, .set-panel, .msgbox, .game-detail,
+.cr-panel, .pm-panel, .gload-center, .env-check, .stats-total {
+  color: var(--text) !important;
+}
